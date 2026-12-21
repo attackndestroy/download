@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>تحميل المود — ModsLib | ATTDES</title>
+  <meta name="description" content="المسار الثانوي لتحميل مودات ModsLib عبر بوابة ATTDES." />
+  <meta name="robots" content="noindex,nofollow" />
+
+  <!-- Favicon + 1:1 logo (2 levels deep) -->
+  <link rel="icon" href="../../fav.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../../image/logo.png" />
+  <link rel="preload" as="image" href="../../image/logo.png" />
+
+  <!-- Shared stylesheet (imports Cairo for RTL) -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+
+  <style>
+    /* Page-specific: secondary download route */
+    .attd-dl-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .attd-dl-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .attd-dl-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 222, 0, .08), transparent 60%);
+      pointer-events: none;
+    }
+    .attd-dl-panel > * { position: relative; }
+
+    .attd-dl-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .attd-dl-icon svg { width: 34px; height: 34px; }
+
+    .attd-dl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(85, 255, 85, .10);
+      border: 1px solid rgba(85, 255, 85, .35);
+      color: var(--status);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .attd-dl-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status);
+      box-shadow: 0 0 8px rgba(85, 255, 85, .8);
+    }
+
+    .attd-dl-panel h1 {
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .attd-dl-panel h1 b { color: var(--accent); }
+
+    .attd-dl-panel p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .attd-dl-url {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.5;
+      word-break: break-all;
+      margin-bottom: 18px;
+    }
+    .attd-dl-url b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .attd-dl-cta {
+      height: 56px;
+      font-size: 15px;
+      font-weight: 900;
+      border-radius: 12px;
+    }
+    .attd-dl-cta svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .attd-dl-help {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .attd-dl-foot-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+    .attd-dl-foot-links a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: color var(--tx);
+      -webkit-tap-highlight-color: transparent;
+      padding: 6px 4px;
+    }
+    .attd-dl-foot-links a:active { color: var(--accent); }
+
+    .attd-dl-panel.error-state .attd-empty { padding: 8px 0 0; }
+    .attd-dl-panel.error-state .attd-empty-icon { font-size: 52px; }
+  </style>
+</head>
+<body>
+
+  <main class="attd-main">
+    <div class="attd-dl-wrap">
+
+      <section class="attd-dl-panel" id="attd-dl-panel" aria-live="polite">
+        <div class="attd-dl-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+        </div>
+        <span class="attd-dl-badge">رابط موثّق</span>
+        <h1>جارٍ التحقق من <b>رابط التحميل</b>…</h1>
+        <p>نقوم بفك تشفير الرابط والتأكد من صلاحيته قبل عرض زر التحميل.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../../assets/js/header.js"></script>
+  <script src="../../assets/js/footer.js"></script>
+  <script src="../../assets/js/track.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var panel = document.getElementById('attd-dl-panel');
+      if (!panel) return;
+
+      var BASE = (window.ATTDES && window.ATTDES.base) || '../../';
+
+      /* ---------- Helpers ---------- */
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function safeB64Decode(str) {
+        if (!str) return null;
+        var clean = String(str).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+        while (clean.length % 4 !== 0) clean += '=';
+        if (!/^[A-Za-z0-9+/=]+$/.test(clean)) return null;
+        try {
+          var bin = atob(clean);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          if (typeof TextDecoder !== 'undefined') {
+            return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+          }
+          var s = '';
+          for (var j = 0; j < bytes.length; j++) s += String.fromCharCode(bytes[j]);
+          try { return decodeURIComponent(escape(s)); } catch (e) { return s; }
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function validateHttpUrl(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        var trimmed = raw.trim();
+        if (!/^https?:\/\//i.test(trimmed)) return null;
+        try {
+          var u = new URL(trimmed);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+          if (!u.hostname) return null;
+          return u.href;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getParam(name) {
+        try {
+          var v = new URLSearchParams(window.location.search).get(name);
+          return v ? v.trim() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function hostOf(url) {
+        try { return new URL(url).hostname.replace(/^www\./, ''); }
+        catch (e) { return url; }
+      }
+
+      /* ---------- Renderers ---------- */
+      function renderSuccess(url) {
+        var host = escapeHtml(hostOf(url));
+        var safeUrl = escapeHtml(url);
+
+        panel.classList.remove('error-state');
+        panel.innerHTML =
+          '<div class="attd-dl-icon" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+                 'stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />' +
+            '</svg>' +
+          '</div>' +
+          '<span class="attd-dl-badge">الرابط جاهز</span>' +
+          '<h1>جاهز <b>للتحميل</b></h1>' +
+          '<p>اضغط الزر أدناه لبدء التحميل مباشرةً من المصدر الموثّق.</p>' +
+          '<div class="attd-dl-url" dir="ltr">' +
+            '<b>' + host + '</b>' +
+          '</div>' +
+          '<a class="attd-btn primary full attd-dl-cta" ' +
+             'id="attd-dl-button" ' +
+             'href="' + safeUrl + '" ' +
+             'target="_blank" rel="noopener noreferrer nofollow">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+                 'stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />' +
+            '</svg>' +
+            'تحميل المود الآن' +
+          '</a>' +
+          '<div class="attd-dl-help">' +
+            'سيُفتح الرابط في نافذة جديدة. إن لم يعمل الزر، جرّب تعطيل مانع الإعلانات.' +
+          '</div>' +
+          '<div class="attd-dl-foot-links">' +
+            '<a href="' + BASE + 'modslib.html">صفحة ModsLib</a>' +
+            '<a href="' + BASE + 'index.html">الصفحة الرئيسية</a>' +
+            '<a href="https://modslib.attdes.online/2027/" ' +
+               'target="_blank" rel="noopener noreferrer">أرشيف المودات</a>' +
+          '</div>';
+
+        var btn = document.getElementById('attd-dl-button');
+        if (btn && window.ATTDES && typeof window.ATTDES.track === 'function') {
+          btn.addEventListener('click', function () {
+            window.ATTDES.track('download_click', {
+              host: hostOf(url),
+              route: 'dl/modslib/download.html'
+            });
+          });
+        }
+      }
+
+      function renderError(title, message) {
+        panel.classList.add('error-state');
+        panel.innerHTML =
+          '<div class="attd-empty">' +
+            '<div class="attd-empty-icon">🔒</div>' +
+            '<h2>' + escapeHtml(title) + '</h2>' +
+            '<p>' + escapeHtml(message) + '</p>' +
+            '<div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+              '<a class="attd-btn" href="' + BASE + 'modslib.html">صفحة ModsLib</a>' +
+              '<a class="attd-btn ghost" href="' + BASE + 'index.html">الصفحة الرئيسية</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ---------- Flow ---------- */
+      /* dl/modslib/download.html: ?base64= is PRIMARY, ?dl= is FALLBACK */
+      var rawParam = getParam('base64');
+      var paramSource = 'base64';
+      if (!rawParam) {
+        rawParam = getParam('dl');
+        paramSource = 'dl';
+      }
+
+      if (!rawParam) {
+        renderError(
+          'رابط التحميل غير موجود',
+          'لم يتم تمرير أي رابط للتحميل في عنوان الصفحة. يرجى العودة إلى صفحة المود والضغط على زر التحميل مرة أخرى.'
+        );
+        return;
+      }
+
+      var decoded = safeB64Decode(rawParam);
+      if (decoded === null) {
+        renderError(
+          'رابط التحميل غير صالح',
+          'تعذّر فك تشفير الرابط. قد يكون الرابط تالفًا أو غير مكتمل.'
+        );
+        return;
+      }
+
+      if (/^aHR0c/i.test(decoded.trim())) {
+        renderError(
+          'تشفير مزدوج غير مدعوم',
+          'يبدو أن الرابط مشفّر أكثر من مرة. يرجى تحديث بيانات المود لتستخدم تشفير Base64 واحدًا فقط.'
+        );
+        return;
+      }
+
+      var finalUrl = validateHttpUrl(decoded);
+      if (!finalUrl) {
+        renderError(
+          'الرابط غير مسموح',
+          'يُسمح فقط بالروابط التي تبدأ بـ http:// أو https://. تم رفض الرابط لأسباب أمنية.'
+        );
+        return;
+      }
+
+      renderSuccess(finalUrl);
+
+      if (window.ATTDES && typeof window.ATTDES.track === 'function') {
+        window.ATTDES.track('download_ready', {
+          host: hostOf(finalUrl),
+          source: paramSource,
+          route: 'dl/modslib/download.html'
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

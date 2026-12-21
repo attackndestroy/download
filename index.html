@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>ATTDES — Built for Speed, Built for Strength</title>
+  <meta name="description" content="ATTDES — a fast, reliable download portal. One-tap downloads, no clutter, no waiting." />
+
+  <!-- Favicon + 1:1 logo -->
+  <link rel="icon" href="fav.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="image/logo.png" />
+  <link rel="preload" as="image" href="image/logo.png" />
+  <meta property="og:image" content="image/logo.png" />
+  <meta property="og:title" content="ATTDES — Built for Speed, Built for Strength" />
+  <meta property="og:type" content="website" />
+
+  <!-- Shared stylesheet (imports Cairo for RTL pages) -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    /* Page-specific: showcase grid for affiliated sites */
+    .attd-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .attd-showcase { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .attd-showcase { grid-template-columns: repeat(3, 1fr); } }
+
+    .attd-showcase-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      transition: transform var(--tx), border-color var(--tx), background var(--tx);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .attd-showcase-card:active {
+      transform: scale(.98);
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .attd-showcase-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .attd-showcase-card .meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .attd-showcase-card .name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .attd-showcase-card .url {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .attd-showcase-card .arrow {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    /* Gateway card — the hero CTA */
+    .attd-gateway {
+      position: relative;
+      background: linear-gradient(135deg, #141414 0%, #0f0f0f 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-top: 28px;
+      overflow: hidden;
+    }
+    .attd-gateway::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 222, 0, .10), transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(85, 255, 85, .06), transparent 55%);
+      pointer-events: none;
+    }
+    .attd-gateway > * { position: relative; }
+    .attd-gateway-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(85, 255, 85, .10);
+      border: 1px solid rgba(85, 255, 85, .35);
+      color: var(--status);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .attd-gateway-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status);
+      box-shadow: 0 0 8px rgba(85, 255, 85, .8);
+    }
+    .attd-gateway h2 {
+      font-size: clamp(20px, 4.5vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .attd-gateway h2 b { color: var(--accent); }
+    .attd-gateway p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    /* Pillars grid — speed / strength / zero friction */
+    .attd-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (min-width: 640px) { .attd-pillars { grid-template-columns: repeat(3, 1fr); } }
+    .attd-pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .attd-pillar-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .attd-pillar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .attd-pillar-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="attd-main">
+
+    <!-- HERO -->
+    <section class="attd-hero">
+      <h1>Built for <b>Speed</b>.<br />Built for <b>Strength</b>.</h1>
+      <p>ATTDES is a download portal engineered to get you to your file in one tap — no sign-ups, no detours, no friction.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+        <a class="attd-btn primary" href="modslib.html">Open ModsLib</a>
+        <a class="attd-btn" href="#affiliates">Explore Network</a>
+      </div>
+    </section>
+
+    <!-- PILLARS -->
+    <div class="attd-pillars">
+      <div class="attd-pillar">
+        <div class="attd-pillar-num tnum">01</div>
+        <div class="attd-pillar-title">Zero Latency</div>
+        <div class="attd-pillar-desc">Static pages, no server round-trips, instant response on every tap.</div>
+      </div>
+      <div class="attd-pillar">
+        <div class="attd-pillar-num tnum">02</div>
+        <div class="attd-pillar-title">One-Tap Flow</div>
+        <div class="attd-pillar-desc">A single button, a direct link, and you're downloading — nothing in between.</div>
+      </div>
+      <div class="attd-pillar">
+        <div class="attd-pillar-num tnum">03</div>
+        <div class="attd-pillar-title">Trusted Network</div>
+        <div class="attd-pillar-desc">Every destination is verified and clearly labelled before you tap.</div>
+      </div>
+    </div>
+
+    <!-- GATEWAY TO MODSLIB -->
+    <section class="attd-gateway" aria-labelledby="gateway-title">
+      <span class="attd-gateway-badge">Arabic · RTL</span>
+      <h2 id="gateway-title">ModsLib — <b>مكتبة المودات</b></h2>
+      <p>The dedicated Arabic download section. All 2027 mods, decoded links, and instant downloads in a full RTL layout with the Cairo typeface.</p>
+      <div class="attd-btn-row">
+        <a class="attd-btn primary" href="modslib.html">Go to ModsLib →</a>
+        <a class="attd-btn ghost" href="dashboard/modslib.html">Dashboard</a>
+      </div>
+    </section>
+
+    <!-- AFFILIATED SITES -->
+    <h2 class="attd-section-title" id="affiliates">Affiliated Sites</h2>
+    <div class="attd-showcase" id="attd-showcase">
+      <div class="attd-skeleton"></div>
+      <div class="attd-skeleton"></div>
+      <div class="attd-skeleton"></div>
+    </div>
+
+  </main>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/track.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var grid = document.getElementById('attd-showcase');
+      if (!grid) return;
+
+      var BASE = (window.ATTDES && window.ATTDES.base) || '';
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function hostOf(url) {
+        try { return new URL(url, window.location.href).hostname.replace(/^www\./, ''); }
+        catch (e) { return ''; }
+      }
+
+      fetch(BASE + 'data/affilatedsites.json', { cache: 'force-cache' })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (j) {
+          var items = Array.isArray(j) ? j : (j && (j.items || j.data) || []);
+          if (!items.length) {
+            grid.innerHTML =
+              '<div class="attd-empty" style="grid-column:1/-1">' +
+                '<div class="attd-empty-icon">🔗</div>' +
+                '<h2>No sites listed yet</h2>' +
+                '<p>Affiliated destinations will appear here as the network grows.</p>' +
+              '</div>';
+            return;
+          }
+
+          grid.innerHTML = items.map(function (it) {
+            if (!it || typeof it !== 'object') return '';
+            var name = escapeHtml(it.name || 'Untitled');
+            var link = escapeHtml(it.link || '#');
+            var image = escapeHtml(it.image || '');
+            var host = escapeHtml(hostOf(it.link || ''));
+
+            var imgHtml = image
+              ? '<img src="' + image + '" alt="" loading="lazy" />'
+              : '';
+
+            return '<a class="attd-showcase-card" href="' + link + '" ' +
+                      'target="_blank" rel="noopener noreferrer">' +
+                      imgHtml +
+                      '<div class="meta">' +
+                        '<div class="name">' + name + '</div>' +
+                        '<div class="url">' + host + '</div>' +
+                      '</div>' +
+                      '<span class="arrow" aria-hidden="true">→</span>' +
+                   '</a>';
+          }).filter(function (x) { return x.length > 0; }).join('');
+
+          var imgs = grid.querySelectorAll('img');
+          for (var i = 0; i < imgs.length; i++) {
+            imgs[i].addEventListener('error', function () { this.style.display = 'none'; });
+          }
+        })
+        .catch(function (err) {
+          console.error('[ATTDES] showcase load error:', err);
+          grid.innerHTML =
+            '<div class="attd-empty" style="grid-column:1/-1">' +
+              '<div class="attd-empty-icon">⚠️</div>' +
+              '<h2>Could not load sites</h2>' +
+              '<p>Please try again in a moment.</p>' +
+            '</div>';
+        });
+    })();
+  </script>
+</body>
+</html>
